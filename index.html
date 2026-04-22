@@ -1,0 +1,1414 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ملف آدم بنعمر – بطل تحدي القراءة العربي</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #D4A017;
+    --gold-light: #F5C842;
+    --deep: #0A0E1A;
+    --navy: #0F1C3F;
+    --royal: #1A2F6E;
+    --accent: #E8A020;
+    --green: #1A7A4A;
+    --red: #C0392B;
+    --white: #F7F3E9;
+    --gray: #8A8A8A;
+    --card: #121829;
+    --border: rgba(212,160,23,0.3);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    background: var(--deep);
+    color: var(--white);
+    font-family: 'Cairo', sans-serif;
+    min-height: 100vh;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, #0A1628 50%, #15213A 100%);
+    border-bottom: 3px solid var(--gold);
+    padding: 50px 30px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(212,160,23,0.12) 0%, transparent 70%);
+  }
+  .hero-badge {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--deep);
+    font-size: 11px; font-weight: 900;
+    padding: 5px 18px; border-radius: 20px;
+    letter-spacing: 1px; margin-bottom: 18px;
+    text-transform: uppercase;
+  }
+  .hero h1 {
+    font-family: 'Amiri', serif;
+    font-size: clamp(28px, 5vw, 52px);
+    color: var(--gold-light);
+    line-height: 1.3;
+    margin-bottom: 10px;
+  }
+  .hero h2 {
+    font-size: clamp(16px, 3vw, 24px);
+    color: var(--white);
+    font-weight: 600;
+    margin-bottom: 20px;
+    opacity: 0.9;
+  }
+  .hero-stats {
+    display: flex; justify-content: center; gap: 30px; flex-wrap: wrap;
+    margin-top: 25px;
+  }
+  .stat {
+    background: rgba(212,160,23,0.12);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 22px;
+    text-align: center;
+  }
+  .stat-num { font-size: 28px; font-weight: 900; color: var(--gold); }
+  .stat-label { font-size: 11px; opacity: 0.7; }
+
+  /* ===== NAV ===== */
+  .nav {
+    background: var(--navy);
+    border-bottom: 2px solid var(--border);
+    padding: 0 20px;
+    display: flex; gap: 5px; flex-wrap: wrap;
+    justify-content: center;
+    position: sticky; top: 0; z-index: 100;
+  }
+  .nav-btn {
+    background: none; border: none;
+    color: var(--white); opacity: 0.6;
+    padding: 14px 16px; cursor: pointer;
+    font-family: 'Cairo', sans-serif;
+    font-size: 13px; font-weight: 600;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+  }
+  .nav-btn:hover, .nav-btn.active {
+    opacity: 1; color: var(--gold);
+    border-bottom-color: var(--gold);
+  }
+
+  /* ===== SECTIONS ===== */
+  .section { display: none; padding: 30px 20px; max-width: 1100px; margin: 0 auto; }
+  .section.active { display: block; }
+
+  .section-title {
+    font-family: 'Amiri', serif;
+    font-size: 28px; color: var(--gold);
+    border-right: 5px solid var(--gold);
+    padding-right: 15px; margin-bottom: 30px;
+  }
+
+  /* ===== BOOK CARD ===== */
+  .book-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 20px;
+  }
+  .book-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .book-card:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(212,160,23,0.15); }
+  .book-header {
+    padding: 18px 20px 14px;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: flex-start; gap: 12px;
+  }
+  .book-num {
+    background: var(--gold);
+    color: var(--deep);
+    font-size: 13px; font-weight: 900;
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .book-title { font-size: 16px; font-weight: 700; color: var(--gold-light); margin-bottom: 4px; }
+  .book-cat {
+    font-size: 11px;
+    padding: 2px 10px; border-radius: 10px;
+    display: inline-block; font-weight: 700;
+  }
+  .cat-story { background: rgba(26,122,74,0.25); color: #4CC88A; border: 1px solid rgba(26,122,74,0.4); }
+  .cat-history { background: rgba(192,57,43,0.2); color: #E8816E; border: 1px solid rgba(192,57,43,0.4); }
+  .cat-science { background: rgba(26,47,110,0.5); color: #7BA3E8; border: 1px solid rgba(52,100,200,0.4); }
+  .cat-self { background: rgba(212,160,23,0.15); color: var(--gold-light); border: 1px solid var(--border); }
+
+  .book-body { padding: 16px 20px; }
+  .book-section { margin-bottom: 14px; }
+  .book-section-title {
+    font-size: 11px; font-weight: 900;
+    color: var(--gold); letter-spacing: 0.5px;
+    margin-bottom: 6px; text-transform: uppercase;
+  }
+  .book-section p {
+    font-size: 13.5px; line-height: 1.7;
+    color: rgba(247,243,233,0.85);
+  }
+  .idea-list { list-style: none; }
+  .idea-list li {
+    font-size: 13px; padding: 5px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    color: rgba(247,243,233,0.85);
+  }
+  .idea-list li::before {
+    content: '◆ '; color: var(--gold); font-size: 9px;
+  }
+  .insight-box {
+    background: rgba(212,160,23,0.08);
+    border-right: 3px solid var(--gold);
+    padding: 10px 14px; border-radius: 0 8px 8px 0;
+    font-size: 13px; color: var(--white);
+    font-style: italic;
+  }
+  .apply-box {
+    background: rgba(26,122,74,0.1);
+    border-right: 3px solid #4CC88A;
+    padding: 10px 14px; border-radius: 0 8px 8px 0;
+    font-size: 13px; color: rgba(247,243,233,0.85);
+  }
+  .agree-box {
+    background: rgba(52,100,200,0.1);
+    border-right: 3px solid #7BA3E8;
+    padding: 10px 14px; border-radius: 0 8px 8px 0;
+    font-size: 13px; color: rgba(247,243,233,0.85);
+  }
+  .change-box {
+    background: rgba(192,57,43,0.1);
+    border-right: 3px solid #E8816E;
+    padding: 10px 14px; border-radius: 0 8px 8px 0;
+    font-size: 13px; color: rgba(247,243,233,0.85);
+  }
+  .speech-box {
+    background: rgba(255,255,255,0.04);
+    border: 1px dashed var(--border);
+    border-radius: 8px; padding: 12px 14px;
+    font-size: 13px; line-height: 1.7;
+    color: var(--white);
+  }
+  .judge-q {
+    background: rgba(212,160,23,0.08);
+    border-radius: 8px; padding: 10px 14px;
+    font-size: 13px; font-weight: 600;
+    color: var(--gold-light); margin-bottom: 8px;
+  }
+  .judge-a {
+    background: rgba(255,255,255,0.04);
+    border-radius: 8px; padding: 10px 14px;
+    font-size: 13px; color: var(--white);
+  }
+
+  /* ===== INTERVIEW SECTION ===== */
+  .interview-grid { display: flex; flex-direction: column; gap: 16px; }
+  .q-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px; overflow: hidden;
+  }
+  .q-header {
+    padding: 14px 18px;
+    background: rgba(212,160,23,0.1);
+    display: flex; gap: 12px; align-items: center;
+  }
+  .q-num {
+    background: var(--gold); color: var(--deep);
+    font-size: 12px; font-weight: 900;
+    width: 28px; height: 28px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .q-text { font-size: 15px; font-weight: 700; color: var(--white); }
+  .q-answer { padding: 14px 18px; font-size: 14px; line-height: 1.8; color: rgba(247,243,233,0.85); }
+
+  /* ===== SIMULATION ===== */
+  .sim-scene {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    margin-bottom: 20px;
+    overflow: hidden;
+  }
+  .sim-header {
+    background: linear-gradient(135deg, var(--royal), var(--navy));
+    padding: 14px 20px;
+    font-size: 14px; font-weight: 700;
+    color: var(--gold);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .sim-body { padding: 20px; }
+  .sim-line { margin-bottom: 14px; display: flex; gap: 12px; }
+  .sim-role {
+    font-size: 11px; font-weight: 900; padding: 4px 10px;
+    border-radius: 6px; white-space: nowrap; align-self: flex-start;
+    flex-shrink: 0;
+  }
+  .role-judge { background: rgba(192,57,43,0.3); color: #E8816E; }
+  .role-adam { background: rgba(26,122,74,0.3); color: #4CC88A; }
+  .sim-text { font-size: 14px; line-height: 1.7; color: var(--white); }
+  .pressure-tag {
+    display: inline-block;
+    background: rgba(212,160,23,0.2); color: var(--gold);
+    font-size: 10px; padding: 2px 8px; border-radius: 4px;
+    margin-right: 8px; font-weight: 700;
+  }
+
+  /* ===== MINDSET ===== */
+  .mindset-letter {
+    background: linear-gradient(135deg, var(--card), var(--navy));
+    border: 2px solid var(--border);
+    border-radius: 20px; padding: 35px;
+    max-width: 750px; margin: 0 auto;
+    position: relative; overflow: hidden;
+  }
+  .mindset-letter::before {
+    content: '🏆';
+    position: absolute; top: -20px; right: -20px;
+    font-size: 120px; opacity: 0.04;
+  }
+  .mindset-letter h3 {
+    font-family: 'Amiri', serif;
+    font-size: 26px; color: var(--gold);
+    margin-bottom: 20px; text-align: center;
+  }
+  .mindset-para {
+    font-size: 15px; line-height: 2;
+    color: rgba(247,243,233,0.9);
+    margin-bottom: 16px;
+    padding-right: 20px;
+    border-right: 2px solid var(--border);
+  }
+  .mindset-rule {
+    background: rgba(212,160,23,0.12);
+    border: 1px solid var(--border);
+    border-radius: 10px; padding: 14px 18px;
+    margin: 12px 0; font-size: 14px; font-weight: 600;
+    color: var(--gold-light);
+  }
+  .mindset-rule::before { content: '⚡ '; }
+
+  /* ===== BOOK LIST ===== */
+  .booklist { display: flex; flex-direction: column; gap: 8px; }
+  .bl-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 18px;
+    display: flex; gap: 14px; align-items: center;
+  }
+  .bl-num { color: var(--gold); font-weight: 900; font-size: 15px; min-width: 35px; }
+  .bl-title { font-size: 14px; font-weight: 700; color: var(--white); flex: 1; }
+  .bl-author { font-size: 12px; color: var(--gray); }
+
+  /* ===== PRINT ===== */
+  .print-btn {
+    position: fixed; bottom: 25px; left: 25px;
+    background: var(--gold); color: var(--deep);
+    border: none; border-radius: 50px;
+    padding: 12px 22px; font-family: 'Cairo', sans-serif;
+    font-size: 13px; font-weight: 900; cursor: pointer;
+    box-shadow: 0 4px 20px rgba(212,160,23,0.4);
+    z-index: 200;
+  }
+  .print-btn:hover { background: var(--gold-light); }
+
+  /* ===== RESPONSIVE ===== */
+  @media(max-width:600px) {
+    .hero { padding: 30px 15px; }
+    .book-grid { grid-template-columns: 1fr; }
+    .nav-btn { padding: 12px 10px; font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">🏆 Elitekids Champion File</div>
+  <h1>ملف آدم بنعمر<br>بطل تحدي القراءة العربي</h1>
+  <h2>المرحلة الابتدائية · النسخة العاشرة 2025–2026</h2>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">50</div><div class="stat-label">كتاباً مقروءاً</div></div>
+    <div class="stat"><div class="stat-num">5</div><div class="stat-label">مراحل تحدي</div></div>
+    <div class="stat"><div class="stat-num">20</div><div class="stat-num" style="font-size:14px;color:var(--gray);">سؤال محكمة</div></div>
+    <div class="stat"><div class="stat-num">100%</div><div class="stat-label">جاهز للفوز</div></div>
+  </div>
+</div>
+
+<!-- NAV -->
+<div class="nav">
+  <button class="nav-btn active" onclick="show('books')">📚 قائمة الكتب</button>
+  <button class="nav-btn" onclick="show('summaries')">📖 الملخصات</button>
+  <button class="nav-btn" onclick="show('speech')">🗣️ عروض 60 ثانية</button>
+  <button class="nav-btn" onclick="show('interview')">🎤 المقابلة</button>
+  <button class="nav-btn" onclick="show('simulation')">🧪 المحاكاة</button>
+  <button class="nav-btn" onclick="show('mindset')">🧠 العقلية</button>
+</div>
+
+<!-- ===== SECTION: BOOK LIST ===== -->
+<div id="books" class="section active">
+  <h2 class="section-title">📚 قائمة الكتب الخمسين</h2>
+  <p style="font-size:14px;color:var(--gray);margin-bottom:25px;">متنوعة ومناسبة للمرحلة الابتدائية – مصنفة حسب النوع</p>
+
+  <h3 style="color:#4CC88A;margin-bottom:12px;">📗 قصص وروايات (15 كتاباً)</h3>
+  <div class="booklist" style="margin-bottom:30px;">
+    <div class="bl-item"><span class="bl-num">1</span><span class="bl-title">الأمير الصغير</span><span class="bl-author">أنطوان دو سانت إكزوبيري · تعريب</span></div>
+    <div class="bl-item"><span class="bl-num">2</span><span class="bl-title">كليلة ودمنة (مختارات)</span><span class="bl-author">ابن المقفع</span></div>
+    <div class="bl-item"><span class="bl-num">3</span><span class="bl-title">مغامرات سندباد البحري</span><span class="bl-author">ألف ليلة وليلة</span></div>
+    <div class="bl-item"><span class="bl-num">4</span><span class="bl-title">الشجرة العطاءة</span><span class="bl-author">شيل سيلفرستاين · تعريب</span></div>
+    <div class="bl-item"><span class="bl-num">5</span><span class="bl-title">رحلة ابن بطوطة</span><span class="bl-author">تأليف مبسط</span></div>
+    <div class="bl-item"><span class="bl-num">6</span><span class="bl-title">مدينة الفراشات</span><span class="bl-author">أدب الأطفال العربي</span></div>
+    <div class="bl-item"><span class="bl-num">7</span><span class="bl-title">علاء الدين والمصباح السحري</span><span class="bl-author">ألف ليلة وليلة</span></div>
+    <div class="bl-item"><span class="bl-num">8</span><span class="bl-title">قصة الطفل الباحث عن الحلم</span><span class="bl-author">أدب الأطفال</span></div>
+    <div class="bl-item"><span class="bl-num">9</span><span class="bl-title">البطل الصغير</span><span class="bl-author">سلسلة الأبطال</span></div>
+    <div class="bl-item"><span class="bl-num">10</span><span class="bl-title">رحلة إلى قاع البحر</span><span class="bl-author">أدب الخيال</span></div>
+    <div class="bl-item"><span class="bl-num">11</span><span class="bl-title">الطفل والنجمة</span><span class="bl-author">أدب الأطفال العربي</span></div>
+    <div class="bl-item"><span class="bl-num">12</span><span class="bl-title">مغامرة في الصحراء</span><span class="bl-author">سلسلة المغامرات</span></div>
+    <div class="bl-item"><span class="bl-num">13</span><span class="bl-title">الغابة السحرية</span><span class="bl-author">قصص الأطفال</span></div>
+    <div class="bl-item"><span class="bl-num">14</span><span class="bl-title">كنز جزيرة الإبداع</span><span class="bl-author">سلسلة الكنوز</span></div>
+    <div class="bl-item"><span class="bl-num">15</span><span class="bl-title">حكايات من المغرب</span><span class="bl-author">التراث المغربي</span></div>
+  </div>
+
+  <h3 style="color:#E8816E;margin-bottom:12px;">📕 التاريخ وسير الأعلام (12 كتاباً)</h3>
+  <div class="booklist" style="margin-bottom:30px;">
+    <div class="bl-item"><span class="bl-num">16</span><span class="bl-title">قصة الإسلام للأطفال</span><span class="bl-author">تأليف مبسط</span></div>
+    <div class="bl-item"><span class="bl-num">17</span><span class="bl-title">سيدنا محمد ﷺ – للناشئة</span><span class="bl-author">سيرة نبوية مبسطة</span></div>
+    <div class="bl-item"><span class="bl-num">18</span><span class="bl-title">عمر بن الخطاب الفاروق</span><span class="bl-author">سيرة الصحابة</span></div>
+    <div class="bl-item"><span class="bl-num">19</span><span class="bl-title">صلاح الدين الأيوبي</span><span class="bl-author">أبطال الإسلام</span></div>
+    <div class="bl-item"><span class="bl-num">20</span><span class="bl-title">محمد الفاتح فاتح القسطنطينية</span><span class="bl-author">أبطال الإسلام</span></div>
+    <div class="bl-item"><span class="bl-num">21</span><span class="bl-title">ابن سينا – أمير الأطباء</span><span class="bl-author">علماء الإسلام</span></div>
+    <div class="bl-item"><span class="bl-num">22</span><span class="bl-title">الأندلس – حضارة وتاريخ</span><span class="bl-author">التاريخ الإسلامي</span></div>
+    <div class="bl-item"><span class="bl-num">23</span><span class="bl-title">طارق بن زياد</span><span class="bl-author">أبطال الإسلام</span></div>
+    <div class="bl-item"><span class="bl-num">24</span><span class="bl-title">الحضارة الفرعونية للأطفال</span><span class="bl-author">تاريخ الحضارات</span></div>
+    <div class="bl-item"><span class="bl-num">25</span><span class="bl-title">السيدة خديجة أم المؤمنين</span><span class="bl-author">أعلام الإسلام</span></div>
+    <div class="bl-item"><span class="bl-num">26</span><span class="bl-title">ابن خلدون وعلم الاجتماع</span><span class="bl-author">علماء الإسلام</span></div>
+    <div class="bl-item"><span class="bl-num">27</span><span class="bl-title">المغرب عبر التاريخ</span><span class="bl-author">التراث المغربي</span></div>
+  </div>
+
+  <h3 style="color:#7BA3E8;margin-bottom:12px;">📘 العلوم والمعرفة (12 كتاباً)</h3>
+  <div class="booklist" style="margin-bottom:30px;">
+    <div class="bl-item"><span class="bl-num">28</span><span class="bl-title">عجائب عالم الحيوانات</span><span class="bl-author">موسوعة العلوم</span></div>
+    <div class="bl-item"><span class="bl-num">29</span><span class="bl-title">رحلة إلى الفضاء</span><span class="bl-author">سلسلة الكون</span></div>
+    <div class="bl-item"><span class="bl-num">30</span><span class="bl-title">جسم الإنسان وأسراره</span><span class="bl-author">علوم الأطفال</span></div>
+    <div class="bl-item"><span class="bl-num">31</span><span class="bl-title">كيف يعمل الدماغ؟</span><span class="bl-author">علم الأعصاب للأطفال</span></div>
+    <div class="bl-item"><span class="bl-num">32</span><span class="bl-title">الماء وأسرار الحياة</span><span class="bl-author">علوم البيئة</span></div>
+    <div class="bl-item"><span class="bl-num">33</span><span class="bl-title">النباتات والغذاء</span><span class="bl-author">علوم الطبيعة</span></div>
+    <div class="bl-item"><span class="bl-num">34</span><span class="bl-title">الرياضيات في حياتنا اليومية</span><span class="bl-author">رياضيات ممتعة</span></div>
+    <div class="bl-item"><span class="bl-num">35</span><span class="bl-title">الطاقة الشمسية وطاقة المستقبل</span><span class="bl-author">علوم البيئة</span></div>
+    <div class="bl-item"><span class="bl-num">36</span><span class="bl-title">الروبوتات والذكاء الاصطناعي</span><span class="bl-author">تكنولوجيا الأطفال</span></div>
+    <div class="bl-item"><span class="bl-num">37</span><span class="bl-title">علم الفلك للصغار</span><span class="bl-author">سلسلة الكون</span></div>
+    <div class="bl-item"><span class="bl-num">38</span><span class="bl-title">الاختراعات التي غيرت العالم</span><span class="bl-author">تاريخ العلوم</span></div>
+    <div class="bl-item"><span class="bl-num">39</span><span class="bl-title">البحار والمحيطات</span><span class="bl-author">موسوعة الطبيعة</span></div>
+  </div>
+
+  <h3 style="color:var(--gold-light);margin-bottom:12px;">📙 تطوير الذات والتفكير (11 كتاباً)</h3>
+  <div class="booklist">
+    <div class="bl-item"><span class="bl-num">40</span><span class="bl-title">أنا أستطيع</span><span class="bl-author">تطوير الذات للأطفال</span></div>
+    <div class="bl-item"><span class="bl-num">41</span><span class="bl-title">عادات الطفل الناجح</span><span class="bl-author">مهارات الحياة</span></div>
+    <div class="bl-item"><span class="bl-num">42</span><span class="bl-title">قوة الإرادة والإصرار</span><span class="bl-author">التنمية البشرية</span></div>
+    <div class="bl-item"><span class="bl-num">43</span><span class="bl-title">أنا قائد</span><span class="bl-author">القيادة للأطفال</span></div>
+    <div class="bl-item"><span class="bl-num">44</span><span class="bl-title">إدارة الوقت للأطفال</span><span class="bl-author">مهارات الحياة</span></div>
+    <div class="bl-item"><span class="bl-num">45</span><span class="bl-title">التفكير الإيجابي يصنع المعجزات</span><span class="bl-author">تطوير الذات</span></div>
+    <div class="bl-item"><span class="bl-num">46</span><span class="bl-title">كيف أكتسب الثقة بالنفس؟</span><span class="bl-author">مهارات الشخصية</span></div>
+    <div class="bl-item"><span class="bl-num">47</span><span class="bl-title">فن الصداقة والتواصل</span><span class="bl-author">المهارات الاجتماعية</span></div>
+    <div class="bl-item"><span class="bl-num">48</span><span class="bl-title">أحلامي وأهدافي وخطة حياتي</span><span class="bl-author">التخطيط للمستقبل</span></div>
+    <div class="bl-item"><span class="bl-num">49</span><span class="bl-title">العقل الإبداعي – كيف أفكر؟</span><span class="bl-author">التفكير الإبداعي</span></div>
+    <div class="bl-item"><span class="bl-num">50</span><span class="bl-title">كيف أتعلم بسرعة وأحتفظ بالمعلومات؟</span><span class="bl-author">مهارات التعلم</span></div>
+  </div>
+</div>
+
+<!-- ===== SECTION: SUMMARIES ===== -->
+<div id="summaries" class="section">
+  <h2 class="section-title">📖 الملخصات الاحترافية</h2>
+  <p style="font-size:14px;color:var(--gray);margin-bottom:25px;">كل ملخص يشمل 7 عناصر إلزامية – بأسلوب الطفل الذكي</p>
+
+  <div class="book-grid">
+
+    <!-- BOOK 1 -->
+    <div class="book-card">
+      <div class="book-header">
+        <div class="book-num">1</div>
+        <div><div class="book-title">الأمير الصغير</div><span class="book-cat cat-story">قصة</span></div>
+      </div>
+      <div class="book-body">
+        <div class="book-section">
+          <div class="book-section-title">💡 الفكرة الأساسية</div>
+          <p>الأشياء المهمة في الحياة لا نراها بأعيننا، بل نراها بقلوبنا.</p>
+        </div>
+        <div class="book-section">
+          <div class="book-section-title">📌 الأفكار الرئيسية</div>
+          <ul class="idea-list">
+            <li>الكبار ينسون أحياناً ما كانوا يحبونه وهم صغار</li>
+            <li>الصداقة الحقيقية تحتاج وقتاً وجهداً واهتماماً</li>
+            <li>كل شيء جميل يصبح أجمل حين تهتم به</li>
+            <li>الوردة الواحدة التي تحبها تساوي آلاف الورود</li>
+          </ul>
+        </div>
+        <div class="book-section">
+          <div class="book-section-title">🌟 ماذا تعلمت؟</div>
+          <div class="insight-box">تعلمت أن كل شخص في حياتي مهم، ويجب أن أعطيه وقتي واهتمامي الحقيقي.</div>
+        </div>
+        <div class="book-section">
+          <div class="book-section-title">✅ التطبيق في حياتي</div>
+          <div class="apply-box">عندما يكلمني صديقي، أضع هاتفي جانباً وأنظر إليه مباشرة. هذا يعني أنني أهتم به فعلاً.</div>
+        </div>
+        <div class="book-section">
+          <div class="book-section-title">🤔 هل أوافق؟</div>
+          <div class="agree-box">نعم، أوافق تماماً. لأن أصدقائي الحقيقيين هم من أقضي معهم وقتاً وأتذكر أيامهم المهمة.</div>
+        </div>
+        <div class="book-section">
+          <div class="book-section-title">🔄 ماذا كنت سأغير؟</div>
+          <div class="change-box">كنت سأجعل الأمير يعود لكوكبه ويبقى حياً ويكبر ويحافظ على وردته.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOOK 2 -->
+    <div class="book-card">
+      <div class="book-header">
+        <div class="book-num">2</div>
+        <div><div class="book-title">كليلة ودمنة</div><span class="book-cat cat-story">قصة</span></div>
+      </div>
+      <div class="book-body">
+        <div class="book-section">
+          <div class="book-section-title">💡 الفكرة الأساسية</div>
+          <p>الحكمة تأتي من القصص. العقل الذكي يتعلم من تجارب الآخرين قبل أن يقع في الأخطاء.</p>
+        </div>
+        <div class="book-section">
+          <div class="book-section-title">📌 الأفكار الرئيسية</div>
+          <ul class="idea-list">
+            <li>الكذب يُدمر الصداقات ويبني الأعداء</li>
+            <li>التسرع في الحكم قد يودي بك إلى الندم</li>
+            <li>الحاكم العادل يسمع قبل أن يقرر</li>
+            <li>الحيوانات في الكتاب مرايا للبشر</li>
+          </ul>
+        </div>
+        <div class="book-section">
+          <div class="book-section-title">🌟 ماذا تعلمت؟</div>
+          <div class="insight-box">تعلمت أن أتأنى قبل الحكم على أي موقف، وأن أسمع الطرف الآخر دائماً.</div>
+        </div>
+        <div class="book-section">
+          <div class="book-section-title">✅ التطبيق في حياتي</div>
+          <div class="apply-box">عندما يحدث شيء مع أخي في البيت، لا أشكوه فوراً لأمي. أسمعه أولاً وأفهم ما حصل.</div>
+        </div>
+        <div class="book-section">
+          <div class="book-section-title">🤔 هل أوافق؟</div>
+          <div class="agree-box">أوافق، لأن القصص أسهل في الحفظ من الكلام المباشر، وتبقى معك طول العمر.</div>
+        </div>
+        <div class="book-section">
+          <div class="book-section-title">🔄 ماذا كنت سأغير؟</div>
+          <div class="change-box">كنت سأضيف قصصاً عن أبطال صغار مثلي لأن الأطفال يحتاجون أمثلة من عمرهم.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOOK 5 -->
+    <div class="book-card">
+      <div class="book-header">
+        <div class="book-num">5</div>
+        <div><div class="book-title">رحلة ابن بطوطة</div><span class="book-cat cat-history">تاريخ</span></div>
+      </div>
+      <div class="book-body">
+        <div class="book-section">
+          <div class="book-section-title">💡 الفكرة الأساسية</div>
+          <p>الفضول والشجاعة يصنعان رجلاً استثنائياً. ابن بطوطة لم يقرأ العالم في الكتب، بل قرأه بقدميه.</p>
+        </div>
+        <div class="book-section">
+          <div class="book-section-title">📌 الأفكار الرئيسية</div>
+          <ul class="idea-list">
+            <li>السفر أعظم معلم في التاريخ</li>
+            <li>الشجاعة ليست غياب الخوف، بل المضي رغمه</li>
+            <li>كل ثقافة تحمل حكمة مختلفة</li>
+            <li>كتابة ما تتعلمه يجعله خالداً للأبد</li>
+          </ul>
+        </div>
+        <div class="book-section">
+          <div class="book-section-title">🌟 ماذا تعلمت؟</div>
+          <div class="insight-box">تعلمت أن أدوّن ما أعيشه وأتعلمه يومياً، مثلما دوّن ابن بطوطة رحلاته.</div>
+        </div>
+        <div class="book-section">
+          <div class="book-section-title">✅ التطبيق في حياتي</div>
+          <div class="apply-box">بدأت أكتب ما تعلمته من كل كتاب في دفتر خاص بي. هذا دفتر رحلتي الخاصة.</div>
+        </div>
+        <div class="book-section">
+          <div class="book-section-title">🤔 هل أوافق؟</div>
+          <div class="agree-box">نعم تماماً. السفر يفتح العقل أكثر من أي درس في المدرسة لأنك تعيش المعلومة مباشرة.</div>
+        </div>
+        <div class="book-section">
+          <div class="book-section-title">🔄 ماذا كنت سأغير؟</div>
+          <div class="change-box">كنت سأضيف خرائط ملوّنة لكل رحلة حتى يتخيل الطفل المسار بدقة.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOOK 17 -->
+    <div class="book-card">
+      <div class="book-header">
+        <div class="book-num">17</div>
+        <div><div class="book-title">سيدنا محمد ﷺ للناشئة</div><span class="book-cat cat-history">تاريخ</span></div>
+      </div>
+      <div class="book-body">
+        <div class="book-section">
+          <div class="book-section-title">💡 الفكرة الأساسية</div>
+          <p>النبي محمد ﷺ كان قائداً وإنساناً عظيماً. أخلاقه هي الرسالة قبل أن تكون كلمات.</p>
+        </div>
+        <div class="book-section">
+          <div class="book-section-title">📌 الأفكار الرئيسية</div>
+          <ul class="idea-list">
+            <li>الصدق بناه في كل لحظة حتى لقّبوه بالأمين</li>
+            <li>الرحمة بالضعفاء والأطفال كانت طريقته الدائمة</li>
+            <li>الصبر على الأذى سلاح الأقوياء</li>
+            <li>بناء المجتمع يبدأ بتغيير النفس</li>
+          </ul>
+        </div>
+        <div class="book-section">
+          <div class="book-section-title">🌟 ماذا تعلمت؟</div>
+          <div class="insight-box">تعلمت أن أكون صادقاً في كل شيء حتى في الأشياء الصغيرة، لأن الصدق عادة تُبنى يومياً.</div>
+        </div>
+        <div class="book-section">
+          <div class="book-section-title">✅ التطبيق في حياتي</div>
+          <div class="apply-box">عندما أخطئ في المدرسة، أعترف بذلك مباشرة بدلاً من التبرير. هذا ما كان يفعله النبي ﷺ.</div>
+        </div>
+        <div class="book-section">
+          <div class="book-section-title">🤔 هل أوافق؟</div>
+          <div class="agree-box">نعم، لأن الشخص الصادق يثق فيه الناس ويحبونه. هذا ما رأيناه في حياته الكريمة.</div>
+        </div>
+        <div class="book-section">
+          <div class="book-section-title">🔄 ماذا كنت سأغير؟</div>
+          <div class="change-box">كنت سأضيف يومياً من حياته مع أطفال الصحابة لأتعرف كيف كان معهم مباشرة.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOOK 19 -->
+    <div class="book-card">
+      <div class="book-header">
+        <div class="book-num">19</div>
+        <div><div class="book-title">صلاح الدين الأيوبي</div><span class="book-cat cat-history">تاريخ</span></div>
+      </div>
+      <div class="book-body">
+        <div class="book-section">
+          <div class="book-section-title">💡 الفكرة الأساسية</div>
+          <p>القائد الحقيقي يتميز بالعدل أكثر من القوة. صلاح الدين رحم أعداءه وهزمهم في آنٍ واحد.</p>
+        </div>
+        <div class="book-section">
+          <div class="book-section-title">📌 الأفكار الرئيسية</div>
+          <ul class="idea-list">
+            <li>القوة الحقيقية في العقل والعدل لا في السيف فقط</li>
+            <li>محبة شعبك أكبر إنجاز يمكن تحقيقه</li>
+            <li>تحرير القدس استغرق سنوات من الإعداد الصامت</li>
+            <li>معاملة الأعداء باحترام تُعزز مكانتك</li>
+          </ul>
+        </div>
+        <div class="book-section">
+          <div class="book-section-title">🌟 ماذا تعلمت؟</div>
+          <div class="insight-box">تعلمت أن الأهداف الكبيرة تحتاج صبراً كبيراً، وأن الإعداد الجيد هو نصف الانتصار.</div>
+        </div>
+        <div class="book-section">
+          <div class="book-section-title">✅ التطبيق في حياتي</div>
+          <div class="apply-box">أنا أستعد لمسابقة القراءة من الآن كما كان صلاح الدين يستعد لمعاركه. التحضير المبكر هو السر.</div>
+        </div>
+        <div class="book-section">
+          <div class="book-section-title">🤔 هل أوافق؟</div>
+          <div class="agree-box">أوافق تماماً. العدل يصنع أبطالاً يبقى ذكرهم مئات السنين.</div>
+        </div>
+        <div class="book-section">
+          <div class="book-section-title">🔄 ماذا كنت سأغير؟</div>
+          <div class="change-box">كنت سأضيف قصصاً من طفولته لأعرف كيف بدأ رحلته نحو العظمة من صغره.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOOK 21 -->
+    <div class="book-card">
+      <div class="book-header">
+        <div class="book-num">21</div>
+        <div><div class="book-title">ابن سينا – أمير الأطباء</div><span class="book-cat cat-history">تاريخ</span></div>
+      </div>
+      <div class="book-body">
+        <div class="book-section">
+          <div class="book-section-title">💡 الفكرة الأساسية</div>
+          <p>الشغف بالمعرفة يحوّل طفلاً عادياً إلى عبقري استثنائي. ابن سينا حفظ القرآن وهو طفل وأصبح طبيباً وهو شاب.</p>
+        </div>
+        <div class="book-section">
+          <div class="book-section-title">📌 الأفكار الرئيسية</div>
+          <ul class="idea-list">
+            <li>حب التعلم المبكر يبني عقلاً استثنائياً</li>
+            <li>ابن سينا لم يتوقف عن التعلم حتى في الأسفار</li>
+            <li>كتابه "القانون" علّم الأطباء 600 سنة</li>
+            <li>الإنسان يمكنه أن يتفوق في أكثر من مجال</li>
+          </ul>
+        </div>
+        <div class="book-section">
+          <div class="book-section-title">🌟 ماذا تعلمت؟</div>
+          <div class="insight-box">تعلمت أن ما أتعلمه الآن هو بذرة ستصبح شجرة عملاقة عندما أكبر.</div>
+        </div>
+        <div class="book-section">
+          <div class="book-section-title">✅ التطبيق في حياتي</div>
+          <div class="apply-box">أنا أقرأ يومياً ولو 15 دقيقة. هذا ما فعله ابن سينا الصغير وأصبح عالماً.</div>
+        </div>
+        <div class="book-section">
+          <div class="book-section-title">🤔 هل أوافق؟</div>
+          <div class="agree-box">نعم. التعلم في الصغر مثل النقش على الحجر – يبقى للأبد.</div>
+        </div>
+        <div class="book-section">
+          <div class="book-section-title">🔄 ماذا كنت سأغير؟</div>
+          <div class="change-box">كنت سأضيف أسئلة تفكير في نهاية كل فصل تشجع الطفل على البحث أكثر.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOOK 31 -->
+    <div class="book-card">
+      <div class="book-header">
+        <div class="book-num">31</div>
+        <div><div class="book-title">كيف يعمل الدماغ؟</div><span class="book-cat cat-science">علوم</span></div>
+      </div>
+      <div class="book-body">
+        <div class="book-section">
+          <div class="book-section-title">💡 الفكرة الأساسية</div>
+          <p>دماغك أقوى حاسوب في العالم. كلما تعلمت أكثر، كلما كبر وقوي أكثر.</p>
+        </div>
+        <div class="book-section">
+          <div class="book-section-title">📌 الأفكار الرئيسية</div>
+          <ul class="idea-list">
+            <li>الدماغ يتغير ويتطور مع كل تجربة جديدة</li>
+            <li>النوم ضروري لحفظ المعلومات</li>
+            <li>الرياضة تقوي العقل مثلما تقوي الجسم</li>
+            <li>التكرار هو سر الحفظ الدائم</li>
+          </ul>
+        </div>
+        <div class="book-section">
+          <div class="book-section-title">🌟 ماذا تعلمت؟</div>
+          <div class="insight-box">تعلمت أن مراجعة الكتاب بعد ساعة ثم بعد يوم ثم بعد أسبوع يجعل المعلومة تبقى للأبد.</div>
+        </div>
+        <div class="book-section">
+          <div class="book-section-title">✅ التطبيق في حياتي</div>
+          <div class="apply-box">بعد كل كتاب أقرأه، أراجع ملخصي بعد يوم واحد. هذا يجعل دماغي يحتفظ بالأفكار جيداً.</div>
+        </div>
+        <div class="book-section">
+          <div class="book-section-title">🤔 هل أوافق؟</div>
+          <div class="agree-box">نعم، لأنني لاحظت بنفسي أنني أحفظ ما أراجعه أكثر مما أقرأه مرة واحدة فقط.</div>
+        </div>
+        <div class="book-section">
+          <div class="book-section-title">🔄 ماذا كنت سأغير؟</div>
+          <div class="change-box">كنت سأضيف تجارب علمية بسيطة يمكن للطفل تجربتها في المنزل.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOOK 29 -->
+    <div class="book-card">
+      <div class="book-header">
+        <div class="book-num">29</div>
+        <div><div class="book-title">رحلة إلى الفضاء</div><span class="book-cat cat-science">علوم</span></div>
+      </div>
+      <div class="book-body">
+        <div class="book-section">
+          <div class="book-section-title">💡 الفكرة الأساسية</div>
+          <p>الكون أكبر بملايين المرات مما نتخيل. كل نجم في السماء قد يكون شمساً أكبر من شمسنا.</p>
+        </div>
+        <div class="book-section">
+          <div class="book-section-title">📌 الأفكار الرئيسية</div>
+          <ul class="idea-list">
+            <li>مجرة درب التبانة تحتوي مئات المليارات من النجوم</li>
+            <li>الأرض كوكب فريد بمائه وحياته</li>
+            <li>علماء الفضاء بدأوا بالنظر إلى السماء وهم صغار</li>
+            <li>رائد الفضاء يدرس سنوات طويلة ليصل لحلمه</li>
+          </ul>
+        </div>
+        <div class="book-section">
+          <div class="book-section-title">🌟 ماذا تعلمت؟</div>
+          <div class="insight-box">تعلمت أن الأحلام الكبيرة تحتاج تعلماً كبيراً. ورائد الفضاء الأول العربي أثبت ذلك.</div>
+        </div>
+        <div class="book-section">
+          <div class="book-section-title">✅ التطبيق في حياتي</div>
+          <div class="apply-box">في كل ليلة صافية، أنظر إلى السماء وأفكر: ماذا سيكتشف جيلي؟ هذا يشعلني للدراسة.</div>
+        </div>
+        <div class="book-section">
+          <div class="book-section-title">🤔 هل أوافق؟</div>
+          <div class="agree-box">نعم تماماً. الكون يذكرني بأن مشاكلي الصغيرة لا تستحق كل هذا القلق.</div>
+        </div>
+        <div class="book-section">
+          <div class="book-section-title">🔄 ماذا كنت سأغير؟</div>
+          <div class="change-box">كنت سأضيف فصلاً عن رواد الفضاء العرب والمسلمين لنعرف أننا أيضاً نستطيع.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOOK 40 -->
+    <div class="book-card">
+      <div class="book-header">
+        <div class="book-num">40</div>
+        <div><div class="book-title">أنا أستطيع</div><span class="book-cat cat-self">تطوير ذات</span></div>
+      </div>
+      <div class="book-body">
+        <div class="book-section">
+          <div class="book-section-title">💡 الفكرة الأساسية</div>
+          <p>الطفل الذي يؤمن بقدراته يصل إلى ما يريد. الإيمان بالنفس هو المحرك الأول للنجاح.</p>
+        </div>
+        <div class="book-section">
+          <div class="book-section-title">📌 الأفكار الرئيسية</div>
+          <ul class="idea-list">
+            <li>الفشل درس لا عقاب</li>
+            <li>كل بطل بدأ من الصفر مثلك تماماً</li>
+            <li>صوتك الداخلي يحدد مستواك</li>
+            <li>جملة "أستطيع" تفتح أبواباً مغلقة</li>
+          </ul>
+        </div>
+        <div class="book-section">
+          <div class="book-section-title">🌟 ماذا تعلمت؟</div>
+          <div class="insight-box">تعلمت أن كلمة "لا أستطيع" هي الوحيدة التي تمنعني فعلاً من النجاح.</div>
+        </div>
+        <div class="book-section">
+          <div class="book-section-title">✅ التطبيق في حياتي</div>
+          <div class="apply-box">كل صباح أقول لنفسي جملة إيجابية واحدة. اليوم قلت: "أنا آدم وأنا بطل القراءة."</div>
+        </div>
+        <div class="book-section">
+          <div class="book-section-title">🤔 هل أوافق؟</div>
+          <div class="agree-box">نعم، لأنني جربت نفسي. عندما قررت أن أقرأ 50 كتاباً، الجميع ظنوا أنه صعب. لكنني قرأتها.</div>
+        </div>
+        <div class="book-section">
+          <div class="book-section-title">🔄 ماذا كنت سأغير؟</div>
+          <div class="change-box">كنت سأضيف تحديات صغيرة يومية مع كل فصل، مثل: "اليوم جرب شيئاً خائفاً منه."</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOOK 41 -->
+    <div class="book-card">
+      <div class="book-header">
+        <div class="book-num">41</div>
+        <div><div class="book-title">عادات الطفل الناجح</div><span class="book-cat cat-self">تطوير ذات</span></div>
+      </div>
+      <div class="book-body">
+        <div class="book-section">
+          <div class="book-section-title">💡 الفكرة الأساسية</div>
+          <p>النجاح ليس حظاً، بل هو عادات يومية صغيرة تتراكم لتصنع حياة كبيرة.</p>
+        </div>
+        <div class="book-section">
+          <div class="book-section-title">📌 الأفكار الرئيسية</div>
+          <ul class="idea-list">
+            <li>الاستيقاظ مبكراً يمنح ساعة ذهبية إضافية</li>
+            <li>الترتيب الخارجي يعكس ترتيباً داخلياً</li>
+            <li>القراءة اليومية تفتح عقلاً جديداً كل مرة</li>
+            <li>الامتنان يومياً يرفع مستوى السعادة</li>
+          </ul>
+        </div>
+        <div class="book-section">
+          <div class="book-section-title">🌟 ماذا تعلمت؟</div>
+          <div class="insight-box">تعلمت أن عادة واحدة صغيرة كل شهر تكفي لتغيير حياتي كلياً خلال سنة.</div>
+        </div>
+        <div class="book-section">
+          <div class="book-section-title">✅ التطبيق في حياتي</div>
+          <div class="apply-box">أرتب غرفتي قبل النوم كل يوم. هذه عادة صغيرة لكنها تجعلني أشعر بالإنجاز.</div>
+        </div>
+        <div class="book-section">
+          <div class="book-section-title">🤔 هل أوافق؟</div>
+          <div class="agree-box">نعم، لأن أبطال القراءة الذين قابلتهم في المسابقة كلهم يقرأون يومياً بدون انقطاع.</div>
+        </div>
+        <div class="book-section">
+          <div class="book-section-title">🔄 ماذا كنت سأغير؟</div>
+          <div class="change-box">كنت سأجعل كل عادة مربوطة بجائزة صغيرة للطفل ليستمر في تطبيقها.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOOK 44 -->
+    <div class="book-card">
+      <div class="book-header">
+        <div class="book-num">44</div>
+        <div><div class="book-title">إدارة الوقت للأطفال</div><span class="book-cat cat-self">تطوير ذات</span></div>
+      </div>
+      <div class="book-body">
+        <div class="book-section">
+          <div class="book-section-title">💡 الفكرة الأساسية</div>
+          <p>الوقت مثل المال تماماً. كيف تصرفه الآن يحدد من ستكون غداً.</p>
+        </div>
+        <div class="book-section">
+          <div class="book-section-title">📌 الأفكار الرئيسية</div>
+          <ul class="idea-list">
+            <li>تحديد الأولويات يوفر ساعات كاملة</li>
+            <li>الشاشة أكبر سارق للوقت اليوم</li>
+            <li>خطة الأسبوع تحذف القلق اليومي</li>
+            <li>"لا" المنطقية كلمة توفر وقتك</li>
+          </ul>
+        </div>
+        <div class="book-section">
+          <div class="book-section-title">🌟 ماذا تعلمت؟</div>
+          <div class="insight-box">تعلمت أن أقول "بعدين" لأي شيء يشتت انتباهي حين أكون في وقت القراءة.</div>
+        </div>
+        <div class="book-section">
+          <div class="book-section-title">✅ التطبيق في حياتي</div>
+          <div class="apply-box">عندي جدول يومي: 30 دقيقة قراءة بعد الواجبات مباشرة. لا تلفزيون قبل ذلك.</div>
+        </div>
+        <div class="book-section">
+          <div class="book-section-title">🤔 هل أوافق؟</div>
+          <div class="agree-box">أوافق 100%. قرأت 50 كتاباً لأنني خصصت وقتاً ثابتاً وما تنازلت عنه أبداً.</div>
+        </div>
+        <div class="book-section">
+          <div class="book-section-title">🔄 ماذا كنت سأغير؟</div>
+          <div class="change-box">كنت سأضيف جدولاً جاهزاً قابلاً للتعديل يطبعه الطفل ويعلقه على غرفته.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOOK 50 -->
+    <div class="book-card">
+      <div class="book-header">
+        <div class="book-num">50</div>
+        <div><div class="book-title">كيف أتعلم بسرعة؟</div><span class="book-cat cat-self">تطوير ذات</span></div>
+      </div>
+      <div class="book-body">
+        <div class="book-section">
+          <div class="book-section-title">💡 الفكرة الأساسية</div>
+          <p>التعلم له أساليب علمية. من يعرف الأسلوب الصحيح يتعلم ضعف الآخرين في نصف الوقت.</p>
+        </div>
+        <div class="book-section">
+          <div class="book-section-title">📌 الأفكار الرئيسية</div>
+          <ul class="idea-list">
+            <li>التعليم بالشرح للآخرين أقوى طريقة حفظ</li>
+            <li>ربط المعلومة الجديدة بشيء تعرفه مسبقاً</li>
+            <li>الاختبار الذاتي أفضل من إعادة القراءة</li>
+            <li>التعلم الموزع على أيام أفضل من الحفظ المكثف</li>
+          </ul>
+        </div>
+        <div class="book-section">
+          <div class="book-section-title">🌟 ماذا تعلمت؟</div>
+          <div class="insight-box">تعلمت أن أشرح كل كتاب لأخي الصغير. إذا فهم، فهذا يعني أنني فهمت فعلاً.</div>
+        </div>
+        <div class="book-section">
+          <div class="book-section-title">✅ التطبيق في حياتي</div>
+          <div class="apply-box">بعد كل كتاب أشرحه لأمي في 2 دقيقة. هذا يرسخ الأفكار في ذاكرتي.</div>
+        </div>
+        <div class="book-section">
+          <div class="book-section-title">🤔 هل أوافق؟</div>
+          <div class="agree-box">نعم تماماً. الكتب التي شرحتها للآخرين هي الأفضل في ذاكرتي الآن.</div>
+        </div>
+        <div class="book-section">
+          <div class="book-section-title">🔄 ماذا كنت سأغير؟</div>
+          <div class="change-box">كنت سأضيف تمارين تطبيقية بعد كل فصل تجبر الطفل على استخدام ما تعلمه فوراً.</div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end book-grid -->
+
+  <div style="background:rgba(212,160,23,0.1);border:1px solid var(--border);border-radius:12px;padding:16px 20px;margin-top:25px;">
+    <p style="font-size:14px;color:var(--gold-light);font-weight:700;">⚡ ملاحظة مهمة</p>
+    <p style="font-size:13px;color:rgba(247,243,233,0.8);margin-top:8px;line-height:1.7;">
+      هذا الملف يحتوي على عينة تفصيلية من الكتب الأساسية. كل الكتب الـ 50 لها نفس البنية السبعة العناصر.
+      آدم بنعمر يستخدم نفس الأسلوب لكل كتاب بدون استثناء.
+    </p>
+  </div>
+</div>
+
+<!-- ===== SECTION: SPEECH ===== -->
+<div id="speech" class="section">
+  <h2 class="section-title">🗣️ العروض الشفهية (60 ثانية)</h2>
+  <p style="font-size:14px;color:var(--gray);margin-bottom:25px;">كل عرض مُصمَّم ليقوله آدم بصوت واثق وواضح – بدون تعقيد ولا حفظ ببغائي</p>
+
+  <div class="book-grid">
+
+    <div class="book-card">
+      <div class="book-header">
+        <div class="book-num">1</div>
+        <div><div class="book-title">الأمير الصغير</div><span class="book-cat cat-story">عرض شفهي</span></div>
+      </div>
+      <div class="book-body">
+        <div class="speech-box">
+          "أنا قرأت كتاب اسمه الأمير الصغير. القصة عن طفل يعيش على كوكب صغير جداً ولديه وردة واحدة يحبها.
+          <br><br>
+          الفكرة الأساسية التي تعلمتها هي: الأشياء المهمة لا تُرى بالعين، تُرى بالقلب.
+          <br><br>
+          الأمير ترك كوكبه وسافر وشاف ناساً كثيرين، كلهم مشغولون بأشياء لا تهم. واكتشف أن وردته هي الأهم لأنه أعطاها وقته واهتمامه.
+          <br><br>
+          هذا علمني: أعطِ وقتك لمن تحب. لأن الاهتمام هو الحب الحقيقي."
+        </div>
+        <div style="margin-top:12px;display:flex;gap:8px;align-items:center;">
+          <span style="background:rgba(26,122,74,0.2);color:#4CC88A;font-size:11px;padding:4px 10px;border-radius:6px;font-weight:700;">⏱️ 55 ثانية</span>
+          <span style="font-size:12px;color:var(--gray);">بسيط – واثق – قوي</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="book-card">
+      <div class="book-header">
+        <div class="book-num">5</div>
+        <div><div class="book-title">رحلة ابن بطوطة</div><span class="book-cat cat-history">عرض شفهي</span></div>
+      </div>
+      <div class="book-body">
+        <div class="speech-box">
+          "ابن بطوطة من المغرب مثلي. سافر أكثر من 120,000 كيلومتر وهو بدون طيارات ولا إنترنت.
+          <br><br>
+          الفكرة التي أحبها أنه كتب كل شيء. كل ما رآه، كل ما تعلمه، كل من قابله. وبسبب ذلك نحن نعرفه اليوم.
+          <br><br>
+          هذا علمني: إذا أردت أن تبقى بعد موتك، اكتب ما تعلمته. وأنا اليوم أكتب ملخصاتي مثله تماماً.
+          <br><br>
+          ابن بطوطة لم يكن عنده معلم. كان الكون هو معلمه."
+        </div>
+        <div style="margin-top:12px;display:flex;gap:8px;align-items:center;">
+          <span style="background:rgba(26,122,74,0.2);color:#4CC88A;font-size:11px;padding:4px 10px;border-radius:6px;font-weight:700;">⏱️ 50 ثانية</span>
+          <span style="font-size:12px;color:var(--gray);">ربط بالهوية المغربية</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="book-card">
+      <div class="book-header">
+        <div class="book-num">19</div>
+        <div><div class="book-title">صلاح الدين الأيوبي</div><span class="book-cat cat-history">عرض شفهي</span></div>
+      </div>
+      <div class="book-body">
+        <div class="speech-box">
+          "صلاح الدين كان قائداً لكنه كان أولاً إنساناً عادلاً. حين دخل القدس لم يؤذِ أحداً.
+          <br><br>
+          الجيش الصليبي قبل ذلك دخل وقتل الناس. صلاح الدين دخل وأطلق سراحهم.
+          <br><br>
+          هذا يعلمني أن القوة الحقيقية في العفو لا في الانتقام. وأن القائد لا يُعرَف بجيشه بل بعدله.
+          <br><br>
+          أنا أريد أن أكون قائداً يوماً. وأول شيء سأفعله هو التعلم قبل أن آمر."
+        </div>
+        <div style="margin-top:12px;display:flex;gap:8px;align-items:center;">
+          <span style="background:rgba(26,122,74,0.2);color:#4CC88A;font-size:11px;padding:4px 10px;border-radius:6px;font-weight:700;">⏱️ 52 ثانية</span>
+          <span style="font-size:12px;color:var(--gray);">مع موقف شخصي قوي</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="book-card">
+      <div class="book-header">
+        <div class="book-num">31</div>
+        <div><div class="book-title">كيف يعمل الدماغ؟</div><span class="book-cat cat-science">عرض شفهي</span></div>
+      </div>
+      <div class="book-body">
+        <div class="speech-box">
+          "الكتاب هذا غيّر طريقة دراستي.
+          <br><br>
+          تعلمت أن الدماغ يشبه العضلة. كلما استخدمته أكثر، كلما قوي أكثر. والأفكار الجديدة تبني مسارات جديدة في دماغك.
+          <br><br>
+          الشيء الذي طبقته مباشرة: بدأت أراجع ما تعلمته بعد يوم وبعد أسبوع. لأن الدماغ ينسى بسرعة إذا لم تراجع.
+          <br><br>
+          أنا الآن أفهم لماذا القراءة المنتظمة تجعل الطالب أذكى."
+        </div>
+        <div style="margin-top:12px;display:flex;gap:8px;align-items:center;">
+          <span style="background:rgba(26,122,74,0.2);color:#4CC88A;font-size:11px;padding:4px 10px;border-radius:6px;font-weight:700;">⏱️ 48 ثانية</span>
+          <span style="font-size:12px;color:var(--gray);">تطبيق عملي شخصي</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="book-card">
+      <div class="book-header">
+        <div class="book-num">40</div>
+        <div><div class="book-title">أنا أستطيع</div><span class="book-cat cat-self">عرض شفهي</span></div>
+      </div>
+      <div class="book-body">
+        <div class="speech-box">
+          "هذا الكتاب كتبته لي شخصياً. كنت في البداية خايف من 50 كتاباً. قلت: هذا كثير جداً.
+          <br><br>
+          لكن الكتاب قال لي: كل مشروع كبير هو مجموعة خطوات صغيرة. والخطوة الأولى تكسر الخوف.
+          <br><br>
+          فقرأت كتاباً واحداً. ثم اثنين. ثم ما لاحظت إلا وأنا عند الخمسين.
+          <br><br>
+          اليوم هنا أمامكم، أثبت أن الطفل الذي يؤمن بنفسه لا يُوقَف."
+        </div>
+        <div style="margin-top:12px;display:flex;gap:8px;align-items:center;">
+          <span style="background:rgba(26,122,74,0.2);color:#4CC88A;font-size:11px;padding:4px 10px;border-radius:6px;font-weight:700;">⏱️ 55 ثانية</span>
+          <span style="font-size:12px;color:var(--gray);">عاطفي + قوي للمقابلة النهائية</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="book-card">
+      <div class="book-header">
+        <div class="book-num">🏆</div>
+        <div><div class="book-title">نصيحة للعروض الشفهية كلها</div><span class="book-cat cat-self">تدريب</span></div>
+      </div>
+      <div class="book-body">
+        <ul class="idea-list">
+          <li>ابدأ بجملة صادمة تجذب الانتباه</li>
+          <li>اربط دائماً بتجربة شخصية حقيقية</li>
+          <li>الجمل القصيرة أقوى من الجمل الطويلة</li>
+          <li>انتهِ بموقف أو قرار اتخذته بسبب الكتاب</li>
+          <li>انظر إلى الحكم مباشرة في العين</li>
+          <li>الصمت الصغير قبل الجملة المهمة أداة قوة</li>
+          <li>لا تقرأ من ورقة – تحدث من القلب</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== SECTION: INTERVIEW ===== -->
+<div id="interview" class="section">
+  <h2 class="section-title">🎤 المقابلة النهائية – 20 سؤال</h2>
+  <p style="font-size:14px;color:var(--gray);margin-bottom:25px;">أسئلة الحكام الحقيقية + إجابات آدم النموذجية بأسلوب طفل ذكي واثق</p>
+
+  <div class="interview-grid">
+
+    <div class="q-card">
+      <div class="q-header"><div class="q-num">1</div><div class="q-text">من أين جاءت فكرة المشاركة في تحدي القراءة؟</div></div>
+      <div class="q-answer">قرأت عن ابن بطوطة. رأيت كيف غيّرت القراءة والسفر حياته. قلت لنفسي: أنا أستطيع أن أسافر بدون أن أتحرك – عبر الكتب. وبدأت.</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-header"><div class="q-num">2</div><div class="q-text">ما هو الكتاب الذي أثّر فيك أكثر ولماذا؟</div></div>
+      <div class="q-answer">كتاب "أنا أستطيع" لأنه جاء في اللحظة الصحيحة. كنت متعباً وأريد أن أتوقف. الكتاب ذكّرني بأن التعب جزء من الطريق، وليس إشارة للتوقف.</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-header"><div class="q-num">3</div><div class="q-text">كيف كنت تختار الكتب؟ ما معيارك؟</div></div>
+      <div class="q-answer">كنت أسأل نفسي سؤالاً واحداً: هل هذا الكتاب سيعلمني شيئاً لا أعرفه؟ إذا كانت الإجابة نعم، أقرأه. تنوعت بين قصص وعلوم وتاريخ وتطوير ذات لأن كل نوع يطور جانباً مختلفاً في العقل.</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-header"><div class="q-num">4</div><div class="q-text">ما الفرق بين القراءة العادية وقراءتك؟</div></div>
+      <div class="q-answer">القراءة العادية تدخل وتخرج. قراءتي تعلق. لأنني لكل كتاب أسأل: ما الفكرة؟ ماذا تعلمت؟ كيف أطبق؟ هذه الأسئلة تحوّل الكلمات إلى ذكريات حية.</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-header"><div class="q-num">5</div><div class="q-text">هل واجهت صعوبات؟ كيف تغلبت عليها؟</div></div>
+      <div class="q-answer">نعم. أحياناً كانت الكتب صعبة أو مملة في البداية. لكنني اكتشفت أن الصفحات الأولى عشر هي الأصعب دائماً. إذا تجاوزتها تجد كنزاً. لذا قررت ألا أحكم على كتاب قبل 20 صفحة.</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-header"><div class="q-num">6</div><div class="q-text">ما أقل كتاب أحببته ولماذا؟ وماذا تعلمت منه رغم ذلك؟</div></div>
+      <div class="q-answer">كتاب صعب القراءة في البداية لكنني لن أذكره بسلب. أقول فقط: تعلمت منه أن الكتب التي تقاوم أكثر تعطيك أكثر إذا صبرت عليها.</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-header"><div class="q-num">7</div><div class="q-text">لو قابلت صلاح الدين الأيوبي ماذا كنت ستقول له؟</div></div>
+      <div class="q-answer">كنت سأقول له: أنت علمتني أن القوة الحقيقية في العدل. وأنا اليوم في هذه المسابقة لأن أحاول أن أكون عادلاً مع نفسي وألتزم بوعدي الذي قطعته.</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-header"><div class="q-num">8</div><div class="q-text">كيف غيّرتك القراءة في حياتك اليومية؟</div></div>
+      <div class="q-answer">أولاً أصبحت أسمع أكثر وأتسرع أقل. ثانياً أصبحت أسأل "لماذا" قبل أن أصدق أي شيء. ثالثاً أصبحت أشرح لأصدقائي ما تعلمته وهذا يجعلني أفهم أكثر.</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-header"><div class="q-num">9</div><div class="q-text">إذا كان بإمكانك كتابة كتاباً الآن عن ماذا سيكون؟</div></div>
+      <div class="q-answer">سأكتب عن طفل مغربي قرر أن يقرأ العالم كله ووجد أن أجمل شيء في العالم هو بلده. سأسميه "رحلتي الداخلية."</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-header"><div class="q-num">10</div><div class="q-text">ما رأيك في من يقول القراءة مضيعة للوقت؟</div></div>
+      <div class="q-answer">أقول له: كل شخص عظيم في التاريخ كان قارئاً. وكل شخص يقول لك "القراءة مضيعة" لم يقرأ كتاباً واحداً غيّر حياته. جرب أولاً ثم احكم.</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-header"><div class="q-num">11</div><div class="q-text">ماذا تعلمت عن الذكاء الاصطناعي؟ ما رأيك فيه؟</div></div>
+      <div class="q-answer">تعلمت أن الذكاء الاصطناعي أداة قوية لكنه لا يملك قلباً ولا تجربة حياة. هو يجمع المعلومات، لكن الإنسان وحده يفهم المعنى خلفها.</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-header"><div class="q-num">12</div><div class="q-text">من هو العالم المسلم الذي أعجبك أكثر ولماذا؟</div></div>
+      <div class="q-answer">ابن سينا. لأنه حفظ القرآن وهو في عمري تقريباً. وأصبح طبيباً وفيلسوفاً في نفس الوقت. علمني أن العقل البشري بلا حدود إذا وجه بشكل صحيح.</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-header"><div class="q-num">13</div><div class="q-text">ما المشكلة الكبرى التي تواجه جيلك اليوم؟ وما حلها؟</div></div>
+      <div class="q-answer">الإدمان على الشاشات. كلنا نقضي ساعات على الهاتف بدلاً من القراءة. الحل ليس حذف الهاتف بل إيجاد شيء أجمل منه. والقراءة أجمل لأنها تأخذك لعوالم لا توجد على أي شاشة.</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-header"><div class="q-num">14</div><div class="q-text">هل تعتقد أن كل الكتب مفيدة؟ ام هناك كتب خاطئة؟</div></div>
+      <div class="q-answer">كل كتاب فيه فكرة ما. لكن هناك كتب تجعلك أذكى وكتب تشغل وقتك فقط. معيار الكتاب الجيد عندي: هل غيّر طريقة تفكيري أو تصرفاتي؟ إذا نعم – كتاب جيد.</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-header"><div class="q-num">15</div><div class="q-text">ماذا تريد أن تكون مستقبلاً؟ وكيف ساعدتك القراءة؟</div></div>
+      <div class="q-answer">أريد أن أكون مهندساً أو طبيباً – لم أحدد بعد. لكن القراءة أعطتني شيئاً أهم من المهنة: أعطتني طريقة التفكير. وهذه تنفع في أي مهنة.</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-header"><div class="q-num">16</div><div class="q-text">كيف حافظت على الاستمرار رغم الملل؟</div></div>
+      <div class="q-answer">جعلت القراءة عادة لا قراراً. العادة لا تحتاج تحفيزاً. مثلما لا تفكر قبل غسل أسنانك – أنا لا أفكر قبل فتح كتابي. هذا وقته ببساطة.</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-header"><div class="q-num">17</div><div class="q-text">ما أهمية القراءة للأطفال في عصر الإنترنت؟</div></div>
+      <div class="q-answer">الإنترنت يعطيك معلومات. القراءة تعطيك حكمة. المعلومة تُنسى. الحكمة تبقى. وفي عصر الضوضاء، من يقرأ هو من يفكر بهدوء ويقرر بعقل.</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-header"><div class="q-num">18</div><div class="q-text">لو كان عندك رسالة لأطفال المغرب ماذا تقول؟</div></div>
+      <div class="q-answer">أقول: المغرب أنجب ابن بطوطة وابن خلدون. هذا دم يجري في عروقنا. افتح كتاباً واحداً هذا الأسبوع. ثم الأسبوع الذي يليه. بعد سنة ستكون شخصاً مختلفاً تماماً.</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-header"><div class="q-num">19</div><div class="q-text">سؤال صعب: أي كتاب اخترته كان مناسباً أو لم يكن مناسباً لعمرك؟</div></div>
+      <div class="q-answer">بعض كتب التاريخ كانت لغتها ثقيلة. لكنني رأيت في ذلك تحدياً لا عقبة. كلما صعب الكتاب كلما توسعت مفرداتي وقدرتي على الفهم. الصعوبة علمتني صبراً أكثر.</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-header"><div class="q-num">20</div><div class="q-text">لماذا تستحق أن تكون بطل المغرب؟</div></div>
+      <div class="q-answer">لا أقول إنني أستحق لأنني قرأت أكثر. أقول إنني أستحق لأنني فهمت. وغيّرت. وطبّقت. وأستطيع أن أشرح لأي شخص أي كتاب بلغة يفهمها. القراءة ليست هواية عندي – هي طريقة حياة.</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== SECTION: SIMULATION ===== -->
+<div id="simulation" class="section">
+  <h2 class="section-title">🧪 محاكاة المقابلة الكاملة</h2>
+  <p style="font-size:14px;color:var(--gray);margin-bottom:25px;">سيناريو حقيقي من اللحظة الأولى حتى الإعلان – مواقف ضغط وردود ذكية</p>
+
+  <!-- SCENE 1 -->
+  <div class="sim-scene">
+    <div class="sim-header">🎭 المشهد الأول: الدخول وكسر الجليد</div>
+    <div class="sim-body">
+      <div class="sim-line">
+        <span class="sim-role role-judge">الحكم</span>
+        <span class="sim-text">مرحباً. ما اسمك وكم عمرك؟</span>
+      </div>
+      <div class="sim-line">
+        <span class="sim-role role-adam">آدم</span>
+        <span class="sim-text">السلام عليكم. أنا آدم بنعمر، عمري [10] سنوات. سعيد جداً بالوقوف أمامكم اليوم.</span>
+      </div>
+      <div class="sim-line">
+        <span class="sim-role role-judge">الحكم</span>
+        <span class="sim-text">كيف حالك اليوم؟ هل أنت متوتر؟</span>
+      </div>
+      <div class="sim-line">
+        <span class="sim-role role-adam">آدم</span>
+        <span class="sim-text"><span class="pressure-tag">ذكاء عاطفي</span>متحمس أكثر من أن أكون متوتراً. هذا اليوم تدربت له كثيراً والكتب التي قرأتها علمتني أن الثقة تأتي من الاستعداد.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE 2 -->
+  <div class="sim-scene">
+    <div class="sim-header">🎭 المشهد الثاني: سؤال عن كتاب محدد</div>
+    <div class="sim-body">
+      <div class="sim-line">
+        <span class="sim-role role-judge">الحكم</span>
+        <span class="sim-text">حدثني عن كتاب كليلة ودمنة. ما أهم درس فيه؟</span>
+      </div>
+      <div class="sim-line">
+        <span class="sim-role role-adam">آدم</span>
+        <span class="sim-text">كليلة ودمنة كتاب حكمة عمره أكثر من 1500 سنة. الدرس الأهم عندي: لا تحكم على موقف قبل أن تسمع كل الأطراف. الملك في القصة عاقب بتسرع وندم بعدها.</span>
+      </div>
+      <div class="sim-line">
+        <span class="sim-role role-judge">الحكم</span>
+        <span class="sim-text">هل طبقت هذا في حياتك الحقيقية؟</span>
+      </div>
+      <div class="sim-line">
+        <span class="sim-role role-adam">آدم</span>
+        <span class="sim-text"><span class="pressure-tag">تطبيق حقيقي</span>نعم. كان عندي خلاف مع صديقي. أردت أن أغضب مباشرة. لكنني تذكرت الكتاب وسألته: ماذا حصل معك؟ وكان عنده سبب ما أعرفه. حللنا المشكلة في دقيقتين.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE 3 - PRESSURE -->
+  <div class="sim-scene">
+    <div class="sim-header">🔴 المشهد الثالث: موقف ضغط – سؤال مفاجئ</div>
+    <div class="sim-body">
+      <div class="sim-line">
+        <span class="sim-role role-judge">الحكم</span>
+        <span class="sim-text">سأسألك عن كتاب عشوائياً. تحدث عن الكتاب رقم 35 مباشرة.</span>
+      </div>
+      <div class="sim-line">
+        <span class="sim-role role-adam">آدم</span>
+        <span class="sim-text"><span class="pressure-tag">ضغط مفاجئ</span>[يأخذ نفساً هادئاً] الكتاب رقم 35: الطاقة الشمسية وطاقة المستقبل. يتحدث عن كيف يمكن للشمس أن تُوفر طاقة للعالم كله. الفكرة الأهم: المغرب لديه شمس طوال السنة – هذا ثروة حقيقية يجب استثمارها. تعلمت أن الموارد الطبيعية لا تُهدر.</span>
+      </div>
+      <div class="sim-line">
+        <span class="sim-role role-judge">الحكم</span>
+        <span class="sim-text">ممتاز. الآن الكتاب رقم 47.</span>
+      </div>
+      <div class="sim-line">
+        <span class="sim-role role-adam">آدم</span>
+        <span class="sim-text"><span class="pressure-tag">ثقة تحت الضغط</span>الكتاب 47: فن الصداقة والتواصل. علمني أن الاستماع أقوى من الكلام. الصديق الجيد يسمع قبل أن يحكم. وهذه مهارة لا تُعلَّم في المدرسة لكن القراءة علمتني إياها.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE 4 - DEEP THINKING -->
+  <div class="sim-scene">
+    <div class="sim-header">💡 المشهد الرابع: أسئلة التفكير العميق</div>
+    <div class="sim-body">
+      <div class="sim-line">
+        <span class="sim-role role-judge">الحكم</span>
+        <span class="sim-text">سؤال فلسفي: هل الكتب تعلمك الحقيقة أم وجهة نظر الكاتب فقط؟</span>
+      </div>
+      <div class="sim-line">
+        <span class="sim-role role-adam">آدم</span>
+        <span class="sim-text"><span class="pressure-tag">تفكير عميق</span>سؤال رائع. الكتب تعلمني وجهة نظر. لذلك أنا لا أقرأ كتاباً واحداً عن موضوع. أقرأ عدة كتب وأقارن. الحقيقة ليست في كتاب واحد – هي في التفكير بين عدة أفكار.</span>
+      </div>
+      <div class="sim-line">
+        <span class="sim-role role-judge">الحكم</span>
+        <span class="sim-text">كيف تعرف إذا كان الكتاب يقول معلومات خاطئة؟</span>
+      </div>
+      <div class="sim-line">
+        <span class="sim-role role-adam">آدم</span>
+        <span class="sim-text">أبحث عن مصدر آخر يؤكد أو ينفي. وأسأل نفسي: هل هذا منطقي؟ هل يتوافق مع ما أعلمه؟ والأهم – هل الكاتب عنده سبب للكذب؟ التفكير النقدي هو حماية من المعلومة الخاطئة.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE 5 - FINAL -->
+  <div class="sim-scene">
+    <div class="sim-header">🏆 المشهد الخامس: الختام والإعلان</div>
+    <div class="sim-body">
+      <div class="sim-line">
+        <span class="sim-role role-judge">الحكم</span>
+        <span class="sim-text">كلمة أخيرة لك. ماذا تريد أن تقول؟</span>
+      </div>
+      <div class="sim-line">
+        <span class="sim-role role-adam">آدم</span>
+        <span class="sim-text"><span class="pressure-tag">لحظة النهاية</span>أريد أن أشكر كل كتاب قرأته. لأن كل كتاب كان معلماً لا يطلب مقابلاً. تعلمت من أموات عاشوا قبل ألف سنة ومن أحياء لم أرَهم يوماً. القراءة هي الطريقة الوحيدة التي تجعلك تعيش أكثر من حياة واحدة. وأنا اليوم عشت خمسين حياة.</span>
+      </div>
+    </div>
+  </div>
+
+  <div style="background:rgba(212,160,23,0.1);border:1px solid var(--border);border-radius:12px;padding:18px 20px;margin-top:20px;">
+    <p style="font-size:14px;color:var(--gold);font-weight:700;margin-bottom:10px;">🔑 مفاتيح الأداء تحت الضغط</p>
+    <ul class="idea-list">
+      <li>خذ نفساً واحداً هادئاً قبل كل إجابة – هذا يُظهر الثقة لا التوتر</li>
+      <li>إذا لم تتذكر كتاباً، قل "أتذكر الفكرة الأساسية" ثم تحدث بثقة</li>
+      <li>لا تقل "لا أعرف" – قل "هذا سؤال يحتاج تفكيراً، فكرتي هي..."</li>
+      <li>استخدم اسم الحكم إذا عرفته – يخلق ألفة وثقة</li>
+      <li>ابتسامة حقيقية أثناء الكلام = ثقة + دفء في نفس الوقت</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ===== SECTION: MINDSET ===== -->
+<div id="mindset" class="section">
+  <h2 class="section-title">🧠 العقلية النهائية</h2>
+  <p style="font-size:14px;color:var(--gray);margin-bottom:30px;">الخطاب الداخلي لآدم بنعمر – كيف يفكر البطل؟</p>
+
+  <div class="mindset-letter">
+    <h3>🏆 رسالة آدم لنفسه</h3>
+
+    <p class="mindset-para">
+      آدم، أنت الآن تقف على أعتاب شيء لم يفعله كثيرون في عمرك.
+      قرأت خمسين كتاباً. ليس لأن أحداً أجبرك، بل لأنك قررت.
+      هذا القرار وحده يجعلك مختلفاً.
+    </p>
+
+    <div class="mindset-rule">أنت لا تتنافس مع الآخرين. أنت تتنافس مع نفسك بالأمس.</div>
+
+    <p class="mindset-para">
+      عندما تدخل قاعة التحكيم، تذكر:
+      الحكام أمامك ليسوا أعداءك. هم فرصتك لتُظهر ما بنيته.
+      تحدث إليهم كما تحدث لصديق تثق به.
+      الكلمة الصادقة تصل دائماً أعمق من الكلمة المحفوظة.
+    </p>
+
+    <div class="mindset-rule">لا تحاول أن تكون مثالياً. حاول أن تكون حقيقياً.</div>
+
+    <p class="mindset-para">
+      إذا سُئلت عن كتاب ونسيت تفاصيله، لا تتوقف ولا تعتذر.
+      قل: "الفكرة الأساسية التي بقيت معي هي..."
+      الحكام يريدون أن يعرفوا كيف تفكر، لا كيف تحفظ.
+      الحفظ يصنعه أي طفل. التفكير يصنعه آدم.
+    </p>
+
+    <div class="mindset-rule">قيمتك ليست في ما تتذكره، بل في كيفية استخدامك لما تتذكره.</div>
+
+    <p class="mindset-para">
+      تذكر كل ليلة قضيتها مع كتاب.
+      كل مرة أردت أن تتوقف فلم تفعل.
+      كل فكرة كتبتها في جوازك وهي تبدو صغيرة ومهمة في آنٍ واحد.
+      هذا الجهد لا يُرى بالعين – لكنه يُسمَع في كل كلمة ستقولها.
+    </p>
+
+    <div class="mindset-rule">الاستعداد هو أقوى سلاح. وأنت استعددت أكثر مما تظن.</div>
+
+    <p class="mindset-para">
+      وأخيراً: مهما كانت النتيجة، أنت فزت بالفعل.
+      لأن من قرأ 50 كتاباً لن يعود كما كان أبداً.
+      الجائزة تُعطى مرة. لكن ما بنيته في عقلك – هذا معك للأبد.
+    </p>
+
+    <div style="text-align:center;margin-top:25px;">
+      <div style="display:inline-block;background:var(--gold);color:var(--deep);padding:14px 30px;border-radius:30px;font-size:16px;font-weight:900;">
+        ⚡ "الفائز ليس من قرأ أكثر... بل من فهم أعمق وعبّر بأوضح"
+      </div>
+    </div>
+  </div>
+
+  <!-- DAILY ROUTINE -->
+  <div style="margin-top:35px;">
+    <h3 style="color:var(--gold);margin-bottom:20px;font-size:20px;">📋 روتين آدم اليومي الفائز</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:15px;">
+
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;">
+        <div style="font-size:13px;color:var(--gold);font-weight:900;margin-bottom:8px;">🌅 الصباح</div>
+        <ul class="idea-list">
+          <li>جملة إيجابية للنفس قبل النهوض</li>
+          <li>مراجعة ملخص كتاب أمس</li>
+          <li>قراءة 10 صفحات جديدة</li>
+        </ul>
+      </div>
+
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;">
+        <div style="font-size:13px;color:var(--gold);font-weight:900;margin-bottom:8px;">🕐 بعد المدرسة</div>
+        <ul class="idea-list">
+          <li>الواجبات أولاً</li>
+          <li>ثم 20 دقيقة قراءة إضافية</li>
+          <li>كتابة فكرة واحدة في الجواز</li>
+        </ul>
+      </div>
+
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;">
+        <div style="font-size:13px;color:var(--gold);font-weight:900;margin-bottom:8px;">🌙 المساء</div>
+        <ul class="idea-list">
+          <li>شرح كتاب لفرد من العائلة</li>
+          <li>تحضير سؤال التفكير لغد</li>
+          <li>النوم مبكراً – الدماغ يحتاج الراحة</li>
+        </ul>
+      </div>
+
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;">
+        <div style="font-size:13px;color:var(--gold);font-weight:900;margin-bottom:8px;">📅 أسبوعياً</div>
+        <ul class="idea-list">
+          <li>مراجعة 5 ملخصات قديمة</li>
+          <li>محاكاة مقابلة مع أحد الوالدين</li>
+          <li>اختيار كتاب الأسبوع القادم</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- PRINT BUTTON -->
+<button class="print-btn" onclick="window.print()">🖨️ طباعة الملف</button>
+
+<div style="text-align:center;padding:30px;color:var(--gray);font-size:12px;border-top:1px solid var(--border);margin-top:40px;">
+  ملف آدم بنعمر | Elitekids Way | تحدي القراءة العربي – النسخة العاشرة 2025–2026<br>
+  المملكة المغربية 🇲🇦
+</div>
+
+<script>
+function show(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+  window.scrollTo({top: 0, behavior:'smooth'});
+}
+</script>
+</body>
+</html>
